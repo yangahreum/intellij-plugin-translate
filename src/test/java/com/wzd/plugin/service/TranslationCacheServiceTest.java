@@ -4,6 +4,8 @@ import com.intellij.openapi.project.Project;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Method;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -22,7 +24,7 @@ class TranslationCacheServiceTest {
 
         long oldTimestamp = System.currentTimeMillis() - (8 * 24 * 60 * 60 * 1000);
 
-        java.lang.reflect.Method isExpiredMethod = TranslationCacheService.class.getDeclaredMethod("isExpired", long.class);
+        Method isExpiredMethod = TranslationCacheService.class.getDeclaredMethod("isExpired", long.class);
         isExpiredMethod.setAccessible(true);
         boolean result = (boolean) isExpiredMethod.invoke(cacheService, oldTimestamp);
 
@@ -35,7 +37,7 @@ class TranslationCacheServiceTest {
 
         long recentTimestamp = System.currentTimeMillis() - (3 * 24 * 60 * 60 * 1000);
 
-        java.lang.reflect.Method isExpiredMethod = TranslationCacheService.class.getDeclaredMethod("isExpired", long.class);
+        Method isExpiredMethod = TranslationCacheService.class.getDeclaredMethod("isExpired", long.class);
         isExpiredMethod.setAccessible(true);
         boolean result = (boolean) isExpiredMethod.invoke(cacheService, recentTimestamp);
 
@@ -48,7 +50,7 @@ class TranslationCacheServiceTest {
 
         long eightDaysAgo = System.currentTimeMillis() - (8 * 24 * 60 * 60 * 1000);
 
-        java.lang.reflect.Method isExpiredMethod = TranslationCacheService.class.getDeclaredMethod("isExpired", long.class);
+        Method isExpiredMethod = TranslationCacheService.class.getDeclaredMethod("isExpired", long.class);
         isExpiredMethod.setAccessible(true);
         boolean result = (boolean) isExpiredMethod.invoke(cacheService, eightDaysAgo);
 
@@ -59,7 +61,7 @@ class TranslationCacheServiceTest {
     void generateCacheKey_shouldGenerateConsistentHash() throws Exception {
         TranslationCacheService cacheService = new TranslationCacheService(mockProject);
 
-        java.lang.reflect.Method generateCacheKeyMethod = TranslationCacheService.class.getDeclaredMethod("generateCacheKey", String.class, String.class);
+        Method generateCacheKeyMethod = TranslationCacheService.class.getDeclaredMethod("generateCacheKey", String.class, String.class);
         generateCacheKeyMethod.setAccessible(true);
 
         String key1 = (String) generateCacheKeyMethod.invoke(cacheService, "/path/file.txt", "Korean");
@@ -73,7 +75,7 @@ class TranslationCacheServiceTest {
     void generateCacheKey_shouldGenerateDifferentKeysForDifferentInputs() throws Exception {
         TranslationCacheService cacheService = new TranslationCacheService(mockProject);
 
-        java.lang.reflect.Method generateCacheKeyMethod = TranslationCacheService.class.getDeclaredMethod("generateCacheKey", String.class, String.class);
+        Method generateCacheKeyMethod = TranslationCacheService.class.getDeclaredMethod("generateCacheKey", String.class, String.class);
         generateCacheKeyMethod.setAccessible(true);
 
         String key1 = (String) generateCacheKeyMethod.invoke(cacheService, "/path/file1.txt", "Korean");
@@ -86,7 +88,7 @@ class TranslationCacheServiceTest {
     void generateCacheKey_shouldGenerateDifferentKeysForDifferentLanguages() throws Exception {
         TranslationCacheService cacheService = new TranslationCacheService(mockProject);
 
-        java.lang.reflect.Method generateCacheKeyMethod = TranslationCacheService.class.getDeclaredMethod("generateCacheKey", String.class, String.class);
+        Method generateCacheKeyMethod = TranslationCacheService.class.getDeclaredMethod("generateCacheKey", String.class, String.class);
         generateCacheKeyMethod.setAccessible(true);
 
         String keyKorean = (String) generateCacheKeyMethod.invoke(cacheService, "/path/file.txt", "Korean");
@@ -99,7 +101,7 @@ class TranslationCacheServiceTest {
     void generateCacheKey_shouldGenerateMd5HashForNormalCase() throws Exception {
         TranslationCacheService cacheService = new TranslationCacheService(mockProject);
 
-        java.lang.reflect.Method generateCacheKeyMethod = TranslationCacheService.class.getDeclaredMethod("generateCacheKey", String.class, String.class);
+        Method generateCacheKeyMethod = TranslationCacheService.class.getDeclaredMethod("generateCacheKey", String.class, String.class);
         generateCacheKeyMethod.setAccessible(true);
 
         String key = (String) generateCacheKeyMethod.invoke(cacheService, "/path/file.txt", "Korean");

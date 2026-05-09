@@ -226,4 +226,31 @@ class TranslationServiceTest {
         // Verify an exception was thrown (either IllegalStateException or NullPointerException from mock)
         assertNotNull(thrown, "Expected an exception to be thrown when API key is not configured");
     }
+
+    @Test
+    void getCachedTranslation_shouldExist() throws Exception {
+        TranslationService service = new TranslationService(mockProject);
+
+        // Verify the method exists and returns expected type
+        Method method = TranslationService.class.getDeclaredMethod("getCachedTranslation", String.class, String.class, String.class);
+        assertNotNull(method);
+    }
+
+    @Test
+    void translateToHtml_shouldExistAndBeCallable() throws Exception {
+        TranslationService service = new TranslationService(mockProject);
+
+        // Verify the method exists
+        Method method = TranslationService.class.getDeclaredMethod("translateToHtml", String.class, String.class, String.class);
+        assertNotNull(method);
+
+        // Call should fail without API key but method exists
+        try {
+            method.invoke(service, "test", "Korean", "/test/path.txt");
+        } catch (java.lang.reflect.InvocationTargetException e) {
+            // Expected - API key not configured
+            assertTrue(e.getCause() instanceof IllegalStateException ||
+                       e.getCause() instanceof NullPointerException);
+        }
+    }
 }

@@ -193,4 +193,59 @@ class TranslationHistoryServiceTest {
         assertEquals("Korean", record.targetLanguage);
         assertTrue(record.timestamp >= before && record.timestamp <= after);
     }
+
+    @Test
+    void add_withFromCache_shouldSetFromCacheFlag() {
+        // Add with fromCache = false (normal translation)
+        historyService.add("Hello", "<p>안녕하세요</p>", "/path/file.txt", "Korean", false);
+        TranslationHistoryService.TranslationHistoryRecord record1 = historyService.getCurrent();
+        assertFalse(record1.fromCache);
+
+        // Add with fromCache = true (cached translation)
+        historyService.add("World", "<p>世界</p>", "/path/file2.txt", "Japanese", true);
+        TranslationHistoryService.TranslationHistoryRecord record2 = historyService.getCurrent();
+        assertTrue(record2.fromCache);
+    }
+
+    @Test
+    void add_shouldDefaultFromCacheToFalse() {
+        historyService.add("Hello", "<p>안녕하세요</p>", "/path/file.txt", "Korean");
+        TranslationHistoryService.TranslationHistoryRecord record = historyService.getCurrent();
+        assertFalse(record.fromCache);
+    }
+
+    @Test
+    void record_fromCacheFlag_shouldBeSettable() {
+        TranslationHistoryService.TranslationHistoryRecord record = new TranslationHistoryService.TranslationHistoryRecord();
+
+        record.fromCache = true;
+        assertTrue(record.fromCache);
+
+        record.fromCache = false;
+        assertFalse(record.fromCache);
+    }
+
+    @Test
+    void add_withFromCacheTrue_shouldAddToHistory() {
+        historyService.add("Hello", "<p>안녕하세요</p>", "/path/file.txt", "Korean", true);
+
+        assertEquals(1, historyService.getTotalCount());
+        assertEquals(1, historyService.getCurrentPosition());
+    }
+
+    @Test
+    void add_withFromCache_shouldClearFutureHistoryOnBranch() {
+        historyService.add("Hello", "<p>안녕하세요</p>", "/path/file.txt", "Korean");
+        historyService.add("World", "<p>世界</p>", "/path/file2.txt", "Japanese");
+
+        // Navigate back
+        historyService.previous();
+
+        // Add new with fromCache=true - should clear "World"
+        historyService.add("New", "<p>새로운</p>", "/path/file3.txt", "Chinese", true);
+
+        assertEquals(2, historyService.getTotalCount());
+        assertEquals(2, historyService.getCurrentPosition());
+        assertTrue(historyService.getCurrent().fromCache);
+    }
 }
