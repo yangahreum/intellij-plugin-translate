@@ -56,7 +56,7 @@ tasks.jacocoTestReport {
 
 intellijPlatform {
     pluginConfiguration {
-        name = "Translation Plugin"
+        name = "Wizard Translation"
         version = "1.0.0"
         description = "Gemini API-powered translation plugin for IntelliJ IDEA"
 
