@@ -116,9 +116,27 @@ public class TranslationPanel extends JPanel {
             return;
         }
 
-        statusLabel.setText("Detecting language...");
+        String filePath = getFilePath(editor);
+        String targetLanguage = (String) languageComboBox.getSelectedItem();
+
+        statusLabel.setText("Checking cache...");
 
         ApplicationManager.getApplication().executeOnPooledThread(() -> {
+            // Check cache first
+            String cachedHtml = translationService.getCachedTranslation(textToTranslate, filePath, targetLanguage);
+            if (cachedHtml != null) {
+                historyService.add(textToTranslate, cachedHtml, filePath, targetLanguage, true);
+                ApplicationManager.getApplication().invokeLater(() -> {
+                    displayTranslation(cachedHtml);
+                    fileNameLabel.setText(getRelativePath(filePath));
+                    updateHistoryUI();
+                    statusLabel.setText("Loaded from cache");
+                });
+                return;
+            }
+
+            // No cache, detect language only (don't translate)
+            statusLabel.setText("Detecting language...");
             try {
                 translationService.detectLanguage(textToTranslate);
                 ApplicationManager.getApplication().invokeLater(() -> {

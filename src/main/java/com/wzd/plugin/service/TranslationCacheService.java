@@ -38,6 +38,31 @@ public class TranslationCacheService {
         return getCacheInternal(originalText, filePath, targetLanguage);
     }
 
+    public @Nullable String getAnyCacheForFile(String filePath, String targetLanguage) {
+        Path cacheFile = getCacheFilePath(filePath, targetLanguage);
+        if (!Files.exists(cacheFile)) {
+            return null;
+        }
+
+        try {
+            String content = Files.readString(cacheFile, StandardCharsets.UTF_8);
+            TranslationCacheRecord record = gson.fromJson(content, TranslationCacheRecord.class);
+
+            if (record == null) {
+                return null;
+            }
+
+            if (isExpired(record.timestamp)) {
+                Files.deleteIfExists(cacheFile);
+                return null;
+            }
+
+            return record.translatedHtml;
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
     private @Nullable String getCacheInternal(String originalText, String filePath, String targetLanguage) {
         Path cacheFile = getCacheFilePath(filePath, targetLanguage);
         if (!Files.exists(cacheFile)) {
