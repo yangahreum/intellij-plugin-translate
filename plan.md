@@ -1,0 +1,21 @@
+- [X] 인테리제이 플러그인을 만들려고 하는데 플러그인 오른쪽에 프로젝트 창처럼 창이하나 있는데 이 창에서는  claude로 실행되는 prompt 가 목록으로 나오고 해당 프로젝트에서  변경된 코드목록을 확인할수 있게 ...
+- [X] Sample Plugin-1.0.0.zip을 어떻게 설치해?
+- [X] [Request interrupted by user for tool use]
+- [X] 플러그인 명을 바꿔 줄수 있나?
+- [X] 근데 테스트 해봤는데 계속 예약어가 나오네? plan.md에 실행명령어가 안나오고? 이부분 좀 확인해줘
+- [X] 지금 문제가 있는거 같아 다른 프로젝트에서 클로드 코드를 이용해하고 예약어 go를 이용했는데 플러그인 히스토리 창에는 go 만 찍혀.
+- [X] 플러그인에 기능을 추가하려고 하는데 history 창 내용은 복사할수 있게 해주고 인텔리제이 하단에 터미널 창과 같은 레벨에 root에 저장된 이전 채팅내용을 볼수있는 별도의 창도 하나 만들어줘.
+- [X] 하단 창을 다시 seesion 과 conversation을 왼쪽 오른쪽에 배치해주고 검색 창을 session 상단에 검색창을 추가해줘.
+- [X] 현재 프로젝트 root에 저장된 chat  히스토리 내역을 확인할수 있지?
+- [X] 플러그인 claude chat 창에  seesion 과 conversation을 왼쪽 오른쪽에 배치해주고 검색 창을 session 상단에 검색창을 추가해줘.그리고 claud history 창은 그대로 유지해줘
+- [X] claude propmt창에서 키보드(ctrl+c)로 도 프로프트 내용이 복사되도록 해줘
+- [X] 이 플러그인 기능중에서 모든 chat 데이터를 저장하는 로그 저장 기능이 있잖아? default 경로를 클로드 프로젝트 root 가 아닌 현재 인텔리제이 프로젝트 root에 로그를 남기도록 수정해줘
+- [X] 현재 프로젝트를 분석해줘
+- [X] 자바에서 클로드 코드에 직접 명령을 내릴수도 있을까?
+- [X] 이 플러그인에서 ClaudeHistoryPanel 클래스의 AI prompt는 plan.md 파일에서 실행된 prompt 기록되도록 구현해줘. AI Prompt라벨도 Plan Prompts 로 변경해줘
+- [X] 하단에 새로 만든 창에 conversation 필드는 머지?
+- [X] 코드에서 read/glob/grep 목록을 제거해줘
+- [X] ClaudeSessionParser 코드에서 에러난 코드를 수정해줘.
+- [X] claude code에 직접 입력한 명령만 plan.md에 붙이도록 수정 요청했는데.. 왜 그으 외에 이상한 중복된 데이터가 다수 들어간거지? 이부분 좀 확인해서 수정해줘
+- [X] USER: 현재 프로젝트를 분석해줘
+- [X] USER: 현재 프로젝트를 분석해줘

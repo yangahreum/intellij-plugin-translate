@@ -1,0 +1,46 @@
+<idea-plugin>
+    <id>com.wzd.translation-plugin</id>
+    <name>Wizard Translation</name>
+    <vendor email="yarm76@naver.com">wzd</vendor>
+
+    <description><![CDATA[
+        Translation Plugin for IntelliJ IDEA
+        A powerful translation plugin powered by Google Gemini API that seamlessly translates text within your IDE.
+
+        Features:
+          - Gemini API Integration — Translate text using Google's advanced AI translation
+          - Multi-language Support — Translate to Korean, English, Japanese, or Chinese
+          - Smart Detection — Automatically detects source language
+          - Markdown Awareness — Preserves code blocks and formatting in Markdown files
+          - Translation History — Navigate through previous translations with < and > buttons
+          - Dark/Light Theme — Automatically adapts to your IDE color scheme
+          - Persistent Settings — Saves API key and cache directory preferences
+
+        How to Use:
+          1. Go to Settings > Tools > Translation and enter your Gemini API key
+          2. Select text in the editor, choose target language, and click Translate
+          3. Use navigation buttons to browse translation history
+
+        Requirements:
+          - Gemini API key (get yours at https://aistudio.google.com/apikey)
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+    <depends>org.intellij.plugins.markdown</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Translation"
+                    anchor="right"
+                    secondary="false"
+                    factoryClass="com.wzd.plugin.ui.TranslationToolWindowFactory"/>
+
+        <projectService serviceImplementation="com.wzd.plugin.service.TranslationSettings"/>
+
+        <projectConfigurable
+                parentId="tools"
+                displayName="Translation"
+                instance="com.wzd.plugin.ui.TranslationSettingsConfigurable"
+                id="com.wzd.plugin.ui.TranslationSettingsConfigurable"/>
+    </extensions>
+</idea-plugin>
