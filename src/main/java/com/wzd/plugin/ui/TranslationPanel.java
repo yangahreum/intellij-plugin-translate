@@ -255,13 +255,26 @@ public class TranslationPanel extends JPanel {
             try {
                 String filePath = getFilePath(editor);
                 String fileName = getFileName(editor);
-                String htmlContent = translationService.translateToHtml(textToTranslate, targetLanguage, filePath);
-                historyService.add(textToTranslate, htmlContent, filePath, targetLanguage);
+                String htmlContent;
+                boolean fromCache = false;
+
+                // First check if cached translation exists
+                String cachedHtml = translationService.getCachedTranslation(textToTranslate, filePath, targetLanguage);
+                if (cachedHtml != null) {
+                    htmlContent = cachedHtml;
+                    fromCache = true;
+                } else {
+                    htmlContent = translationService.translateToHtml(textToTranslate, targetLanguage, filePath);
+                }
+
+                historyService.add(textToTranslate, htmlContent, filePath, targetLanguage, fromCache);
+
+                final boolean cached = fromCache;
                 ApplicationManager.getApplication().invokeLater(() -> {
                     displayTranslation(htmlContent);
                     fileNameLabel.setText(getRelativePath(filePath));
                     updateHistoryUI();
-                    statusLabel.setText("Translation complete");
+                    statusLabel.setText(cached ? "Loaded from cache" : "Translation complete");
                 });
             } catch (Exception e) {
                 ApplicationManager.getApplication().invokeLater(() -> {

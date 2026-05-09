@@ -30,6 +30,15 @@ public class TranslationCacheService {
     }
 
     public @Nullable String getCache(String originalText, String filePath, String targetLanguage) {
+        String cachedHtml = getCacheInternal(originalText, filePath, targetLanguage);
+        return cachedHtml;
+    }
+
+    public @Nullable String getCacheOnly(String originalText, String filePath, String targetLanguage) {
+        return getCacheInternal(originalText, filePath, targetLanguage);
+    }
+
+    private @Nullable String getCacheInternal(String originalText, String filePath, String targetLanguage) {
         Path cacheFile = getCacheFilePath(filePath, targetLanguage);
         if (!Files.exists(cacheFile)) {
             return null;

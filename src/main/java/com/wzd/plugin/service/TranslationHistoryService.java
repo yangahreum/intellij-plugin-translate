@@ -12,7 +12,10 @@ public class TranslationHistoryService {
     private int currentIndex = -1;
 
     public void add(String originalText, String translatedHtml, String filePath, String targetLanguage) {
-        // If we're not at the end, remove future history (branching)
+        add(originalText, translatedHtml, filePath, targetLanguage, false);
+    }
+
+    public void add(String originalText, String translatedHtml, String filePath, String targetLanguage, boolean fromCache) {
         if (currentIndex < history.size() - 1) {
             while (history.size() > currentIndex + 1) {
                 history.remove(history.size() - 1);
@@ -25,6 +28,7 @@ public class TranslationHistoryService {
         record.filePath = filePath;
         record.targetLanguage = targetLanguage;
         record.timestamp = System.currentTimeMillis();
+        record.fromCache = fromCache;
 
         history.add(record);
         currentIndex = history.size() - 1;
@@ -78,5 +82,6 @@ public class TranslationHistoryService {
         public String filePath;
         public String targetLanguage;
         public long timestamp;
+        public boolean fromCache;
     }
 }

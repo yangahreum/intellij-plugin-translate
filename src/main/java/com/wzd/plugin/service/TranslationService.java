@@ -9,6 +9,7 @@ import com.vladsch.flexmark.parser.Parser;
 import com.vladsch.flexmark.util.data.MutableDataSet;
 import com.vladsch.flexmark.ext.tables.TablesExtension;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.net.URI;
@@ -81,6 +82,10 @@ public class TranslationService {
         cacheService.putCache(text, htmlContent, filePath, targetLanguage);
 
         return htmlContent;
+    }
+
+    public @Nullable String getCachedTranslation(String text, String filePath, String targetLanguage) {
+        return cacheService.getCacheOnly(text, filePath, targetLanguage);
     }
 
     private String doTranslate(String text, String targetLanguage, String filePath) throws IOException, InterruptedException {
