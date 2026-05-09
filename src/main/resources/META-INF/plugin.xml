@@ -1,5 +1,5 @@
 <idea-plugin>
-    <id>com.wzd.translation-plugin</id>
+    <id>com.wzd.translation</id>
     <name>Wizard Translation</name>
     <vendor email="yarm76@naver.com">wzd</vendor>
 
